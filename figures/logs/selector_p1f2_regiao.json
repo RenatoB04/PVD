@@ -4,12 +4,13 @@
   "data": "data/clean/f2_regiao.csv",
   "escolha_final": {
     "geometry": "bar",
+    "analysis_type": "comparar_categorias",
     "category_column": "regiao",
     "second_category_column": "",
     "value_column": "total_gwh",
-    "top_n": 0,
+    "top_n": 5,
     "log_scale": false,
-    "rationale": "Como a cardinalidade da coluna de regiões é baixa (5 categorias) e o volume do dataset é de apenas 5 linhas, a geometria de barras é a escolha ideal para comparar o consumo total de eletricidade sem distorções de escala, já que a assimetria é reduzida."
+    "rationale": "A pergunta pede a comparação do consumo de eletricidade entre entidades individuais, classificando-se como comparar_categorias. Com uma cardinalidade baixa de 5 regiões e um volume total de 5 linhas, o uso de um gráfico de barras é o mais adequado. A assimetria da variável numérica é baixa (-0.25), pelo que não é necessária escala logarítmica."
   },
   "tentativas": 1,
   "historico": [
@@ -17,12 +18,13 @@
       "attempt": 1,
       "escolha": {
         "geometry": "bar",
+        "analysis_type": "comparar_categorias",
         "category_column": "regiao",
         "second_category_column": "",
         "value_column": "total_gwh",
-        "top_n": 0,
+        "top_n": 5,
         "log_scale": false,
-        "rationale": "Como a cardinalidade da coluna de regiões é baixa (5 categorias) e o volume do dataset é de apenas 5 linhas, a geometria de barras é a escolha ideal para comparar o consumo total de eletricidade sem distorções de escala, já que a assimetria é reduzida."
+        "rationale": "A pergunta pede a comparação do consumo de eletricidade entre entidades individuais, classificando-se como comparar_categorias. Com uma cardinalidade baixa de 5 regiões e um volume total de 5 linhas, o uso de um gráfico de barras é o mais adequado. A assimetria da variável numérica é baixa (-0.25), pelo que não é necessária escala logarítmica."
       }
     },
     {

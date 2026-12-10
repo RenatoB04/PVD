@@ -11,8 +11,8 @@
 | p1f1_divergente_variacao | approved | 1 | 0 | 0 | 0 |
 | p1f1_heatmap_sequencial | approved | 1 | 0 | 0 | 0 |
 | p1f1_scatter_escalas | approved | 1 | 0 | 0 | 0 |
-| p1f2_concelho_mes | approved | 1 | 0 | 0 | 0 |
-| p1f2_concelhos | approved | 1 | 0 | 0 | 0 |
+| p1f2_concelho_mes | approved | 2 | 0 | 0 | 1 |
+| p1f2_concelhos | approved | 2 | 0 | 0 | 1 |
 | p1f2_dist_distrito | approved | 1 | 0 | 0 | 0 |
 | p1f2_dist_regiao | approved | 1 | 0 | 0 | 0 |
 | p1f2_distritos | approved | 1 | 0 | 0 | 0 |
@@ -36,8 +36,8 @@
 | p1f1_divergente_variacao | 1 | 0 |
 | p1f1_heatmap_sequencial | 1 | 0 |
 | p1f1_scatter_escalas | 1 | 0 |
-| p1f2_concelho_mes | 1 | 0 |
-| p1f2_concelhos | 1 | 0 |
+| p1f2_concelho_mes | 2 | 0 |
+| p1f2_concelhos | 2 | 0 |
 | p1f2_dist_distrito | 1 | 0 |
 | p1f2_dist_regiao | 1 | 0 |
 | p1f2_distritos | 1 | 0 |
@@ -57,14 +57,14 @@
 
 | Figura | Tipo de análise | Geometria | top_n | log | Tentativas |
 |---|---|---|---|---|---|
-| p1f2_concelho_mes | - | heatmap | 60 | True | 1 |
-| p1f2_concelhos | - | dot_plot | 30 | False | 1 |
+| p1f2_concelho_mes | duas_dimensoes | heatmap | 40 | True | 1 |
+| p1f2_concelhos | comparar_categorias | dot_plot | 40 | False | 1 |
 | p1f2_dist_distrito | distribuicao_resumo_grupos | boxplot | 0 | False | 2 |
 | p1f2_dist_regiao | distribuicao_resumo_grupos | boxplot | 0 | False | 1 |
-| p1f2_distritos | - | dot_plot | 18 | False | 1 |
+| p1f2_distritos | comparar_categorias | dot_plot | 0 | False | 2 |
 | p1f2_forma_regiao | distribuicao_forma_grupos | violin | 0 | False | 1 |
 | p1f2_hist_total | distribuicao_univariada | histogram_density | 0 | True | 1 |
-| p1f2_regiao | - | bar | 0 | False | 1 |
+| p1f2_regiao | comparar_categorias | bar | 5 | False | 1 |
 | p1f2_treemap | proporcoes_aninhadas | treemap | 0 | False | 1 |
 
 ## Prompt chaining (P2F1)

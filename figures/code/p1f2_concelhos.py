@@ -12,12 +12,12 @@ import pandas as pd
 # Ler os dados
 df = pd.read_csv(DATA_PATH)
 
-# Selecionar os 30 concelhos com maior consumo total e ordenar do menor para o maior
-# (para que o maior fique no topo após a inversão do eixo y)
-df_top30 = df.nlargest(30, "total_gwh").sort_values("total_gwh", ascending=True)
+# Selecionar os 40 concelhos com maior consumo total_gwh, ordenados do menor para o maior
+# para que o maior fique no topo no gráfico de dispersão com eixo y invertido ou ordenação correta.
+df_top40 = df.nlargest(40, "total_gwh").sort_values("total_gwh", ascending=True)
 
-# Mapeamento de cores conforme especificação
-cores_regiao = {
+# Cores especificadas para as regiões
+cores_regioes = {
     "Norte": "#0072B2",
     "Centro": "#E69F00",
     "Lisboa e Vale do Tejo": "#D55E00",
@@ -25,80 +25,61 @@ cores_regiao = {
     "Algarve": "#CC79A7",
 }
 
-# Atribuir cores com base na região
-cump_cores = df_top30["regiao"].map(cores_regiao).fillna("#7f7f7f")
-
 # Criar a figura
-fig, ax = plt.subplots(figsize=(10, 8))
+fig, ax = plt.subplots(figsize=(10, 12))
 
-# Dot plot de Cleveland: linhas horizontais e pontos
-ax.hlines(
-    y=df_top30["concelho"],
-    xmin=0,
-    xmax=df_top30["total_gwh"],
-    color="#d9d9d9",
-    linewidth=1.2,
-    zorder=1,
-)
+# Desenhar linhas horizontais ténues e pontos
+for idx, row in df_top40.reset_index(drop=True).iterrows():
+    cor = cores_regioes.get(row["regiao"], "#333333")
+    ax.hlines(
+        y=idx, xmin=0, xmax=row["total_gwh"], color="#cccccc", linewidth=1, zorder=1
+    )
+    ax.scatter(
+        row["total_gwh"],
+        idx,
+        color=cor,
+        s=40,
+        zorder=2,
+    )
 
-scatter = ax.scatter(
-    df_top30["total_gwh"],
-    df_top30["concelho"],
-    c=cump_cores,
-    s=55,
-    zorder=2,
-    edgecolors="none",
-)
+# Configurar o eixo Y com os nomes dos concelhos
+ax.set_yticks(range(len(df_top40)))
+ax.set_yticklabels(df_top40["concelho"], fontsize=9)
 
-# Grelha suave no eixo x
-ax.xaxis.grid(True, linestyle="--", alpha=0.5, color="#cccccc")
-ax.set_axisbelow(True)
-
-# Rótulos e título em português europeu
-ax.set_xlabel("Consumo total de eletricidade (GWh)", fontsize=11, labelpad=10)
-ax.set_ylabel("Concelho", fontsize=11, labelpad=10)
+# Rótulos e título
+ax.set_xlabel("GWh", fontsize=11)
+ax.set_ylabel("Concelho", fontsize=11)
 ax.set_title(
-    "Os 30 concelhos com maior consumo de eletricidade em 2025",
+    "Os 40 concelhos com maior consumo de eletricidade em 2025",
     fontsize=13,
     pad=15,
     fontweight="bold",
     loc="left",
 )
 
-# Ajustes visuais
-ax.spines["top"].set_visible(False)
-ax.spines["right"].set_visible(False)
-ax.spines["left"].set_color("#cccccc")
-ax.spines["bottom"].set_color("#cccccc")
-ax.tick_params(axis="both", which="both", length=0)
+# Grelha suave apenas no eixo X
+ax.grid(axis="x", linestyle="--", alpha=0.5, color="#cccccc")
+ax.grid(axis="y", visible=False)
 
-# Legenda manual para as regiões presentes no top 30
-regioes_presentes = df_top30["regiao"].unique()
+# Remover contornos desnecessários
+for spine in ["top", "right"]:
+    ax.spines[spine].set_visible(False)
+
+# Legenda fora da área dos dados
 handles = [
-    plt.Line2D(
-        [0],
-        [0],
-        marker="o",
-        color="w",
-        markerfacecolor=cores_regiao[r],
-        markersize=8,
-        label=r,
-    )
-    for r in cores_regiao.keys()
-    if r in regioes_presentes
+    plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=color, markersize=8, label=regiao)
+    for regiao, color in cores_regioes.items()
 ]
 ax.legend(
     handles=handles,
     title="Região",
+    loc="center left",
+    bbox_to_anchor=(1.02, 0.5),
     frameon=False,
-    loc="lower right",
-    fontsize=10,
-    title_fontsize=10,
 )
 
-# Garantir margens adequadas
-plt.tight_layout()
+# Ajustar limites do eixo X para começar em zero
+ax.set_xlim(left=0)
 
-# Gravar a figura
 plt.savefig(OUTPUT_PATH, dpi=150, bbox_inches="tight")
 plt.close()

@@ -4,12 +4,13 @@
   "data": "data/clean/p1_concelho_2025.csv",
   "escolha_final": {
     "geometry": "dot_plot",
+    "analysis_type": "comparar_categorias",
     "category_column": "concelho",
     "second_category_column": "",
     "value_column": "total_gwh",
-    "top_n": 30,
+    "top_n": 40,
     "log_scale": false,
-    "rationale": "Como a cardinalidade da dimensão concelho é muito elevada (278 categorias) e o volume do dataset é de 278 linhas, um dot_plot ordenado limitado aos 40 principais elementos é a geometria ideal para evitar a sobreposição visual. A coluna value_column representa quantidades totais por categoria, pelo que não se aplica a escala logarítmica em barras ou dot plots."
+    "rationale": "A pergunta pede a comparação do consumo de eletricidade entre entidades individuais, classificando-se como comparar_categorias. Com uma cardinalidade de 278 concelhos, utiliza-se um dot_plot ordenado limitado aos top 40 para evitar sobreposição visual, conforme as regras para mais de 40 categorias."
   },
   "tentativas": 1,
   "historico": [
@@ -17,12 +18,13 @@
       "attempt": 1,
       "escolha": {
         "geometry": "dot_plot",
+        "analysis_type": "comparar_categorias",
         "category_column": "concelho",
         "second_category_column": "",
         "value_column": "total_gwh",
-        "top_n": 30,
+        "top_n": 40,
         "log_scale": false,
-        "rationale": "Como a cardinalidade da dimensão concelho é muito elevada (278 categorias) e o volume do dataset é de 278 linhas, um dot_plot ordenado limitado aos 40 principais elementos é a geometria ideal para evitar a sobreposição visual. A coluna value_column representa quantidades totais por categoria, pelo que não se aplica a escala logarítmica em barras ou dot plots."
+        "rationale": "A pergunta pede a comparação do consumo de eletricidade entre entidades individuais, classificando-se como comparar_categorias. Com uma cardinalidade de 278 concelhos, utiliza-se um dot_plot ordenado limitado aos top 40 para evitar sobreposição visual, conforme as regras para mais de 40 categorias."
       }
     },
     {

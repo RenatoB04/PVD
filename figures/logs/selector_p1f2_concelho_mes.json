@@ -4,12 +4,13 @@
   "data": "data/clean/f2_concelho_mes.csv",
   "escolha_final": {
     "geometry": "heatmap",
+    "analysis_type": "duas_dimensoes",
     "category_column": "concelho",
     "second_category_column": "mes_nome",
     "value_column": "consumo_gwh",
-    "top_n": 60,
+    "top_n": 40,
     "log_scale": true,
-    "rationale": "Como temos duas dimensões categóricas (278 concelhos e 12 meses) e uma variável numérica com alta assimetria de 4.96 e 3336 linhas, escolheu-se um heatmap com limite de 60 linhas e escala logarítmica para visualizar eficazmente os padrões de consumo."
+    "rationale": "A pergunta exige cruzar uma métrica numérica (consumo) com duas dimensões (concelhos e meses). Com uma cardinalidade de 278 concelhos, limita-se a visualização aos top 40 concelhos para garantir a legibilidade do heatmap, aplicando escala logarítmica devido à elevada assimetria (4.96) da distribuição do consumo."
   },
   "tentativas": 1,
   "historico": [
@@ -17,12 +18,13 @@
       "attempt": 1,
       "escolha": {
         "geometry": "heatmap",
+        "analysis_type": "duas_dimensoes",
         "category_column": "concelho",
         "second_category_column": "mes_nome",
         "value_column": "consumo_gwh",
-        "top_n": 60,
+        "top_n": 40,
         "log_scale": true,
-        "rationale": "Como temos duas dimensões categóricas (278 concelhos e 12 meses) e uma variável numérica com alta assimetria de 4.96 e 3336 linhas, escolheu-se um heatmap com limite de 60 linhas e escala logarítmica para visualizar eficazmente os padrões de consumo."
+        "rationale": "A pergunta exige cruzar uma métrica numérica (consumo) com duas dimensões (concelhos e meses). Com uma cardinalidade de 278 concelhos, limita-se a visualização aos top 40 concelhos para garantir a legibilidade do heatmap, aplicando escala logarítmica devido à elevada assimetria (4.96) da distribuição do consumo."
       }
     },
     {

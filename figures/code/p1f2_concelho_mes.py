@@ -8,26 +8,26 @@ Path(OUTPUT_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
-import numpy as np
 import pandas as pd
+import numpy as np
 import seaborn as sns
 
-# Ler os dados
+# Leitura dos dados
 df = pd.read_csv(DATA_PATH)
 
-# Garantir ordem cronológica dos meses
+# Ordem cronológica dos meses
 meses_ordem = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 df["mes_nome"] = pd.Categorical(df["mes_nome"], categories=meses_ordem, ordered=True)
 
-# Identificar os 60 concelhos com maior consumo total em 2025
+# Agregação para encontrar os 40 concelhos com maior consumo total em 2025
 concelhos_totais = df.groupby("concelho")["consumo_gwh"].sum()
-top_60_concelhos = concelhos_totais.nlargest(60).index
+top_40_concelhos = concelhos_totais.nlargest(40).index
 
-# Filtrar o DataFrame para o top 60
-df_top60 = df[df["concelho"].isin(top_60_concelhos)].copy()
+# Filtrar o DataFrame para o top 40
+df_top40 = df[df["concelho"].isin(top_40_concelhos)].copy()
 
-# Criar a tabela pivô (linhas = concelhos ordenados por consumo total decrescente, colunas = meses)
-pivot_df = df_top60.pivot_table(
+# Criar a tabela pivô (linhas = concelhos ordenados decrescentemente por total, colunas = meses)
+pivot_df = df_top40.pivot_table(
     index="concelho", 
     columns="mes_nome", 
     values="consumo_gwh", 
@@ -35,44 +35,41 @@ pivot_df = df_top60.pivot_table(
 )
 
 # Ordenar as linhas pelo valor total decrescente (maior em cima)
-pivot_df = pivot_df.loc[top_60_concelhos]
+totais_top40 = pivot_df.sum(axis=1).sort_values(ascending=False)
+pivot_df = pivot_df.loc[totais_top40.index]
 
-# Configurar a figura
-fig, ax = plt.subplots(figsize=(10, 14))
+# Configuração da figura (Wilke style: limpa, sem excessos)
+fig, ax = plt.subplots(figsize=(10, 10))
 
-# Usar escala logarítmica (LogNorm) para o heatmap
-# Substituir valores zero ou negativos por NaN para evitar erros no LogNorm
-pivot_vals = pivot_df.values
-pivot_vals_pos = np.where(pivot_vals > 0, pivot_vals, np.nan)
-vmin = np.nanmin(pivot_vals_pos)
-vmax = np.nanmax(pivot_vals_pos)
+# Como valores podem conter pequenos resíduos ou zeros, garantimos valores estritamente positivos para LogNorm
+pivot_df_pos = pivot_df.clip(lower=1e-3)
 
-norm = mcolors.LogNorm(vmin=vmin, vmax=vmax)
+# Heatmap com escala logarítmica (LogNorm) e paleta sequencial (viridis)
+cax = ax.imshow(
+    pivot_df_pos.values, 
+    cmap="viridis", 
+    norm=mcolors.LogNorm(vmin=pivot_df_pos.values.min(), vmax=pivot_df_pos.values.max()),
+    aspect="auto"
+)
 
-# Desenhar o heatmap
-im = ax.imshow(pivot_vals, cmap="viridis", norm=norm, aspect="auto")
-
-# Configurar os eixos
-ax.set_xticks(np.arange(len(meses_ordem)))
+# Configurar eixos
+ax.set_xticks(range(len(meses_ordem)))
 ax.set_xticklabels(meses_ordem, fontsize=9)
-ax.set_yticks(np.arange(len(pivot_df.index)))
-ax.set_yticklabels(pivot_df.index, fontsize=7)
+ax.set_yticks(range(len(pivot_df.index)))
+ax.set_yticklabels(pivot_df.index, fontsize=8)
 
 # Rótulos e título
 ax.set_xlabel("Mês", fontsize=10)
-ax.set_ylabel("Concelho (Top 60 por consumo total)", fontsize=10)
-ax.set_title("Consumo mensal de energia elétrica nos 60 concelhos com maior consumo (2025)", fontsize=11, pad=12, fontweight="bold")
+ax.set_ylabel("Concelho (Top 40 por consumo total)", fontsize=10)
+ax.set_title("Evolução Mensal do Consumo de Eletricidade nos 40 Concelhos com Maior Consumo (2025)", fontsize=11, pad=12)
 
-# Barra de cor com indicação da escala logarítmica e unidades
-cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-cbar.set_label("Consumo (GWh, escala logarítmica)", fontsize=10)
+# Barra de cor com rótulo em GWh (estritamente a unidade GWh, conforme instrução)
+cbar = fig.colorbar(cax, ax=ax, fraction=0.046, pad=0.04)
+cbar.set_label("GWh", fontsize=10)
 
-# Limpeza e ajustes de estilo inspirados em Claus Wilke
-ax.spines["top"].set_visible(False)
-ax.spines["right"].set_visible(False)
-ax.spines["left"].set_visible(False)
-ax.spines["bottom"].set_visible(False)
-ax.tick_params(axis="both", which="both", length=0)
+# Ajustar disposições
+plt.tight_layout()
 
+# Gravar a figura
 plt.savefig(OUTPUT_PATH, dpi=150, bbox_inches="tight")
 plt.close()

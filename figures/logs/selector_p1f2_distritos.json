@@ -4,29 +4,50 @@
   "data": "data/clean/f2_distrito.csv",
   "escolha_final": {
     "geometry": "dot_plot",
+    "analysis_type": "comparar_categorias",
     "category_column": "distrito",
     "second_category_column": "",
     "value_column": "total_gwh",
-    "top_n": 18,
+    "top_n": 0,
     "log_scale": false,
-    "rationale": "Como a cardinalidade da variavel distrito e de 18 categorias e o volume e de 18 linhas, um dot_plot ordenado e a geometria ideal para comparar quantidades por categoria quando o numero de elementos esta entre 13 e 40. A assimetria de total_gwh e inferior a 2, logo nao e necessaria escala logaritmica e as barras sao evitadas por regra de design."
+    "rationale": "A pergunta pede para comparar o consumo total entre os 18 distritos. Como a cardinalidade é de 18 categorias, excede o limite estrito de 12 para gráficos de barras, sendo o dot_plot ordenado a geometria adequada para este intervalo entre 13 e 40. O volume de 18 linhas é representado com clareza e sem recurso a escala logarítmica para manter a legibilidade."
   },
-  "tentativas": 1,
+  "tentativas": 2,
   "historico": [
     {
       "attempt": 1,
       "escolha": {
-        "geometry": "dot_plot",
+        "geometry": "bar",
+        "analysis_type": "comparar_categorias",
         "category_column": "distrito",
         "second_category_column": "",
         "value_column": "total_gwh",
-        "top_n": 18,
+        "top_n": 0,
         "log_scale": false,
-        "rationale": "Como a cardinalidade da variavel distrito e de 18 categorias e o volume e de 18 linhas, um dot_plot ordenado e a geometria ideal para comparar quantidades por categoria quando o numero de elementos esta entre 13 e 40. A assimetria de total_gwh e inferior a 2, logo nao e necessaria escala logaritmica e as barras sao evitadas por regra de design."
+        "rationale": "A pergunta pede para comparar o consumo total entre os 18 distritos. Dado que a cardinalidade é exactamente 18 categorias, a geometria de barras é a escolha ideal, pois o limite de 12 foi excedido mas mantém-se abaixo de 40. O volume de 18 linhas permite visualizar todas as categorias sem sobrecarga visual e as barras nunca utilizam escala logarítmica."
       }
     },
     {
       "attempt": 1,
+      "erros": [
+        "'bar' com 18 categorias em 'distrito' excede o limite de 12. Reduz com top_n ou escolhe outra geometria (dot_plot até 40, heatmap até 60 linhas com 2.ª dimensão categórica)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "escolha": {
+        "geometry": "dot_plot",
+        "analysis_type": "comparar_categorias",
+        "category_column": "distrito",
+        "second_category_column": "",
+        "value_column": "total_gwh",
+        "top_n": 0,
+        "log_scale": false,
+        "rationale": "A pergunta pede para comparar o consumo total entre os 18 distritos. Como a cardinalidade é de 18 categorias, excede o limite estrito de 12 para gráficos de barras, sendo o dot_plot ordenado a geometria adequada para este intervalo entre 13 e 40. O volume de 18 linhas é representado com clareza e sem recurso a escala logarítmica para manter a legibilidade."
+      }
+    },
+    {
+      "attempt": 2,
       "erros": []
     }
   ],
