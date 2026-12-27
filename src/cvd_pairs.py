@@ -12,7 +12,12 @@ REG = {"Norte": "#0072B2", "Centro": "#E69F00", "Lisboa e Vale do Tejo": "#D55E0
 nomes = list(REG)
 cores = np.array([to_rgb(h) for h in REG.values()])
 
-linhas = ["| Condição | 1.º par mais próximo | ΔE | 2.º par | ΔE | 3.º par | ΔE |",
+linhas = ["# Pares de regiões com cores mais próximas",
+          "",
+          "A tabela mostra os três pares mais próximos em cada condição. "
+          "Valores abaixo de ΔE 20 podem indicar cores difíceis de distinguir em marcas pequenas.",
+          "",
+          "| Condição | 1.º par mais próximo | ΔE | 2.º par | ΔE | 3.º par | ΔE |",
           "|---|---|---|---|---|---|---|"]
 for kind, label in KINDS.items():
     c = jab(simulate(cores, kind))

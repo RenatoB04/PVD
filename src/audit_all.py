@@ -2,19 +2,27 @@
 from agents.integrity_check import bar_axis_findings, count_bar_charts
 from common import FIGURES
 
-linhas = ["| Script | Gráficos de barras | Resultado |", "|---|---|---|"]
+linhas = [
+    "# Auditoria dos eixos dos gráficos de barras",
+    "",
+    "Verificação automática do código dos gráficos. «n/a» significa que o script não contém gráficos de barras. "
+    "O contraexemplo com eixo truncado viola a regra de propósito.",
+    "",
+    "| Script | Gráficos de barras | Resultado |",
+    "|---|---|---|",
+]
 for path in sorted((FIGURES / "code").glob("*.py")):
     code = path.read_text(encoding="utf-8")
     n = count_bar_charts(code)
     findings = bar_axis_findings(code)
     if n == 0:
-        res = "n/a (sem barras)"
+        res = "não aplicável (sem barras)"
     elif not findings:
-        res = "CONFORME"
+        res = "conforme"
     elif "contraexemplo" in path.stem:
-        res = "VIOLA (esperado: contraexemplo intencional)"
+        res = "viola (contraexemplo intencional)"
     else:
-        res = "VIOLA: " + findings[0]
+        res = "viola: " + findings[0]
     linhas.append(f"| {path.stem} | {n} | {res} |")
 
 texto = "\n".join(linhas)

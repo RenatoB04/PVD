@@ -134,20 +134,32 @@ def palette_report() -> None:
             continue
         tipo, criterio, r = res
         estado = "CONFORME" if all(v["ok"] for v in r.values()) else "ATENÇÃO"
-        cells = " | ".join(f"{r[k]['valor']} {'OK' if r[k]['ok'] else 'FALHA'}" for k in KINDS)
-        rows.append(f"| {key} | {tipo} | {criterio} | {cells} | {len(set(e['figuras']))} | {estado} |")
+        cells = " | ".join(
+            f"{r[k]['valor']} {'conforme' if r[k]['ok'] else 'não conforme'}"
+            for k in KINDS
+        )
+        display_key = (key.replace("(diverging)", "(divergente)")
+                          .replace("(sequential)", "(sequencial)")
+                          .replace("(qualitative)", "(qualitativa)"))
+        criterio = criterio.replace("luminosidade vs posição", "luminosidade face à posição")
+        rows.append(f"| {display_key} | {tipo} | {criterio} | {cells} | {len(set(e['figuras']))} | {estado} |")
         data.append({"paleta": key, "tipo": tipo, "criterio": criterio, "resultados": r,
                      "figuras": sorted(set(e["figuras"])), "estado": estado})
-    header = ("| Paleta | Tipo | Critério | Visão normal | Deuteranopia | Protanopia | Nº figuras | Estado |\n"
+    title = ("# Conformidade das paletas de cores\n\n"
+             "Relatório gerado a partir das paletas encontradas no código das figuras.\n\n")
+    header = ("| Paleta | Tipo | Critério | Visão normal | Deuteranopia | Protanopia | N.º de figuras | Estado |\n"
               "|---|---|---|---|---|---|---|---|\n")
-    note = (f"\nLimiares heurísticos (personalizados, não do livro): ΔE ≥ {MIN_DE_QUAL} entre cores "
-            f"(qualitativas, CAM02-UCS), ΔE ≥ {MIN_DE} entre extremos (divergentes) e ρ ≥ {MIN_RHO} "
-            "(sequenciais). Simulação: Machado et al. (2009) via colorspacious, severidade 100.\n")
+    note = (f"\nOs limiares são heurísticas do projeto, não regras do livro: ΔE ≥ {MIN_DE_QUAL} "
+            f"entre cores de paletas qualitativas, ΔE ≥ {MIN_DE} entre extremos de paletas divergentes "
+            f"e ρ ≥ {MIN_RHO} para a luminosidade de paletas sequenciais. "
+            "«ATENÇÃO» indica que pelo menos um critério não foi atingido. "
+            "A simulação segue Machado et al. (2009), através da biblioteca colorspacious, "
+            "com severidade 100.\n")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "palette_conformity.md").write_text(header + "\n".join(rows) + "\n" + note, encoding="utf-8")
+    (OUT / "palette_conformity.md").write_text(title + header + "\n".join(rows) + "\n" + note, encoding="utf-8")
     (OUT / "palette_conformity.json").write_text(json.dumps(data, ensure_ascii=False, indent=2),
                                                  encoding="utf-8")
-    print("\n" + header + "\n".join(rows) + note)
+    print("\n" + title + header + "\n".join(rows) + note)
 
 
 # ---- simulação nas figuras ------------------------------------------------------

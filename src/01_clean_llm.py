@@ -289,6 +289,11 @@ def aggregate_concelho(fine: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------
 def write_report(plan: CleaningPlan, log: dict,
                  fine: pd.DataFrame, conc: pd.DataFrame) -> None:
+    negative_action = {
+        "set_nan": "substituir por nulo",
+        "keep": "manter",
+        "drop": "remover",
+    }[log["negativos_acao"]]
     lines = [
         "# Relatório de qualidade dos dados",
         "",
@@ -298,21 +303,27 @@ def write_report(plan: CleaningPlan, log: dict,
         f"- Linhas agregadas por concelho: {len(conc):,}",
         f"- Período: {fine['data'].min():%Y-%m} a {fine['data'].max():%Y-%m}",
         f"- Distritos: {fine['distrito'].nunique()}",
+        f"- Concelhos distintos no ficheiro por freguesia (inclui 'OUTROS'): {fine['concelho'].nunique()}",
         f"- Concelhos (sem 'OUTROS'): {conc['concelho'].nunique()}",
+        f"- Registos sem freguesia: {fine['freguesia'].isna().sum():,}",
         f"- Removidas por data/consumo inválidos: {log['removidas_data_ou_consumo_invalidos']:,}",
         f"- Linhas 'OUTROS' (marcadas, excluídas do agregado por concelho): {log['linhas_outros']:,}",
-        f"- Valores negativos: {log['negativos_encontrados']:,} (ação: {log['negativos_acao']})",
+        f"- Valores negativos: {log['negativos_encontrados']:,} (ação: {negative_action})",
         f"- Duplicados exatos removidos: {log['duplicados_exatos_removidos']:,}",
         f"- Chaves repetidas (data, freguesia, tensão): {log['chaves_repetidas_data_freguesia_tensao']:,}",
+        "",
+        "As linhas 'OUTROS' são agregados residuais sem identificação de concelho e não entram no ficheiro agregado por concelho.",
         "",
         "## Decisões do LLM sobre as colunas",
         "| Coluna bruta | Ação | Nome final | Justificação |",
         "|---|---|---|---|",
     ]
     for a in plan.column_actions:
-        lines.append(f"| {a.raw_column} | {a.action} | {a.new_name or '-'} | {a.reason} |")
+        action = {"rename": "renomear", "drop": "remover"}[a.action]
+        lines.append(f"| {a.raw_column} | {action} | {a.new_name or '-'} | {a.reason} |")
 
-    lines += ["", "## Observações de qualidade (LLM)"]
+    lines += ["", "## Observações sugeridas pelo LLM",
+              "Estas observações são sugestões do modelo e não substituem a validação dos dados."]
     lines += [f"- {note}" for note in plan.quality_notes]
     REPORT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

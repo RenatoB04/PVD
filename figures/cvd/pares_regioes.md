@@ -1,3 +1,7 @@
+# Pares de regiões com cores mais próximas
+
+A tabela mostra os três pares mais próximos em cada condição. Valores abaixo de ΔE 20 podem indicar cores difíceis de distinguir em marcas pequenas.
+
 | Condição | 1.º par mais próximo | ΔE | 2.º par | ΔE | 3.º par | ΔE |
 |---|---|---|---|---|---|---|
 | Visão normal | Centro / Lisboa e Vale do Tejo | 21.6 | Lisboa e Vale do Tejo / Algarve | 31.7 | Norte / Alentejo | 34.6 |

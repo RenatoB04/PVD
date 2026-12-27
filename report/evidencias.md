@@ -1,36 +1,39 @@
 # Evidências dos grafos e cadeias
 
+Resumo gerado a partir dos registos guardados em `figures/logs/`.
+As iterações são as tentativas do fluxo; rejeições e reprovações contam os eventos registados por cada componente.
+
 ## Grafo gerador → validador → executor → crítico
 
 | Figura | Estado | Iterações | Rejeições do validador | Erros do executor | Reprovações do crítico |
 |---|---|---|---|---|---|
-| demo_auditor_jet | approved | 2 | 1 | 0 | 0 |
-| demo_ciclo | approved | 1 | 0 | 0 | 0 |
-| demo_distritos | approved | 2 | 0 | 0 | 1 |
-| demo_integridade | approved | 2 | 1 | 0 | 0 |
-| p1f1_divergente_variacao | approved | 1 | 0 | 0 | 0 |
-| p1f1_heatmap_sequencial | approved | 1 | 0 | 0 | 0 |
-| p1f1_scatter_escalas | approved | 1 | 0 | 0 | 0 |
-| p1f2_concelho_mes | approved | 2 | 0 | 0 | 1 |
-| p1f2_concelhos | approved | 2 | 0 | 0 | 1 |
-| p1f2_dist_distrito | approved | 1 | 0 | 0 | 0 |
-| p1f2_dist_regiao | approved | 1 | 0 | 0 | 0 |
-| p1f2_distritos | approved | 1 | 0 | 0 | 0 |
-| p1f2_forma_regiao | approved | 1 | 0 | 0 | 0 |
-| p1f2_hist_total | approved | 2 | 1 | 0 | 0 |
-| p1f2_regiao | approved | 1 | 0 | 0 | 0 |
-| p1f2_treemap | approved | 3 | 0 | 1 | 1 |
-| p2f1_comparacao_suavizacao | approved | 1 | 0 | 0 | 0 |
-| p2f1_regioes_indice | approved | 1 | 0 | 0 | 0 |
-| p2f1_scatter_correlacao | approved | 1 | 0 | 0 | 0 |
-| p2f1_serie_nacional | approved | 1 | 0 | 0 | 0 |
-| p2f2_barras_anual | approved | 1 | 0 | 0 | 0 |
-| p2f2_contraexemplo_truncado | approved | 1 | 0 | 0 | 0 |
-| p2f2_sobreposicao | approved | 1 | 0 | 0 | 0 |
+| demo_auditor_jet | aprovado | 2 | 1 | 0 | 0 |
+| demo_ciclo | aprovado | 1 | 0 | 0 | 0 |
+| demo_distritos | aprovado | 2 | 0 | 0 | 1 |
+| demo_integridade | aprovado | 2 | 1 | 0 | 0 |
+| p1f1_divergente_variacao | aprovado | 1 | 0 | 0 | 0 |
+| p1f1_heatmap_sequencial | aprovado | 1 | 0 | 0 | 0 |
+| p1f1_scatter_escalas | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_concelho_mes | aprovado | 2 | 0 | 0 | 1 |
+| p1f2_concelhos | aprovado | 2 | 0 | 0 | 1 |
+| p1f2_dist_distrito | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_dist_regiao | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_distritos | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_forma_regiao | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_hist_total | aprovado | 2 | 1 | 0 | 0 |
+| p1f2_regiao | aprovado | 1 | 0 | 0 | 0 |
+| p1f2_treemap | aprovado | 3 | 0 | 1 | 1 |
+| p2f1_comparacao_suavizacao | aprovado | 1 | 0 | 0 | 0 |
+| p2f1_regioes_indice | aprovado | 1 | 0 | 0 | 0 |
+| p2f1_scatter_correlacao | aprovado | 1 | 0 | 0 | 0 |
+| p2f1_serie_nacional | aprovado | 1 | 0 | 0 | 0 |
+| p2f2_barras_anual | aprovado | 1 | 0 | 0 | 0 |
+| p2f2_contraexemplo_truncado | aprovado | 1 | 0 | 0 | 0 |
+| p2f2_sobreposicao | aprovado | 1 | 0 | 0 | 0 |
 
 ## Auditoria de cores (nó P1F1)
 
-| Figura | Invocações | Rejeições |
+| Figura | Chamadas | Rejeições |
 |---|---|---|
 | demo_auditor_jet | 2 | 1 |
 | p1f1_divergente_variacao | 1 | 0 |
@@ -55,19 +58,19 @@
 
 ## Seletor de geometria (P1F2)
 
-| Figura | Tipo de análise | Geometria | top_n | log | Tentativas |
+| Figura | Tipo de análise | Tipo de gráfico | Máximo de categorias | Escala logarítmica | Tentativas |
 |---|---|---|---|---|---|
-| p1f2_concelho_mes | duas_dimensoes | heatmap | 40 | True | 1 |
-| p1f2_concelhos | comparar_categorias | dot_plot | 40 | False | 1 |
-| p1f2_dist_distrito | distribuicao_resumo_grupos | boxplot | 0 | False | 2 |
-| p1f2_dist_regiao | distribuicao_resumo_grupos | boxplot | 0 | False | 1 |
-| p1f2_distritos | comparar_categorias | dot_plot | 0 | False | 2 |
-| p1f2_forma_regiao | distribuicao_forma_grupos | violin | 0 | False | 1 |
-| p1f2_hist_total | distribuicao_univariada | histogram_density | 0 | True | 1 |
-| p1f2_regiao | comparar_categorias | bar | 5 | False | 1 |
-| p1f2_treemap | proporcoes_aninhadas | treemap | 0 | False | 1 |
+| p1f2_concelho_mes | duas dimensões | mapa de calor | 40 | sim | 1 |
+| p1f2_concelhos | comparação de categorias | gráfico de pontos | 40 | não | 1 |
+| p1f2_dist_distrito | distribuição resumida por grupos | diagrama de caixa | 0 | não | 2 |
+| p1f2_dist_regiao | distribuição resumida por grupos | diagrama de caixa | 0 | não | 1 |
+| p1f2_distritos | comparação de categorias | gráfico de pontos | 0 | não | 2 |
+| p1f2_forma_regiao | distribuição da forma por grupos | gráfico de violino | 0 | não | 1 |
+| p1f2_hist_total | distribuição de uma variável | histograma com densidade | 0 | sim | 1 |
+| p1f2_regiao | comparação de categorias | gráfico de barras | 5 | não | 1 |
+| p1f2_treemap | proporções por níveis | mapa de árvore | 0 | não | 1 |
 
-## Prompt chaining (P2F1)
+## Encadeamento de instruções (P2F1)
 
 | Texto | Tentativas | Rejeições |
 |---|---|---|
